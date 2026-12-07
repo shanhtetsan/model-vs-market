@@ -4,6 +4,15 @@ My models vs prediction-market prices, scored in public. Every miss stays up.
 
 Season 1: **Premier League vs Kalshi** (`KXEPLGAME` match markets).
 
+## At a glance
+
+- **Question:** can a simple statistical model price Premier League matches as well as a real prediction market?
+- **My side:** a goals model that rates every team's attack and defence from past results ([how it works](#how-it-works)).
+- **The market's side:** Kalshi's prices just before kickoff, with the bookmaker's margin taken out.
+- **Score:** Brier score for home / draw / away. Lower is better; guessing one third each scores 0.667.
+- **So far (backtest, no look-ahead):** 0.586 in 2024-25 and 0.617 in 2025-26, better than guessing and than base rates ([details](#backtest-walk-forward-no-look-ahead)). The real benchmark is the market, and that comparison is what this repo tracks.
+- **Also here:** a [market-implied team index](#premier-league-market-index) and a tool that turns any "above X" [ladder market](#ladders-any-above-x-market---full-forecast) into a full forecast.
+
 ## How it works
 
 1. **Model:** [Dixon-Coles (1997)](https://doi.org/10.1111/1467-9876.00065) goals model. Each team gets an attack and defence rating, plus a shared home advantage, a low-score correction (ρ), exponential time decay so recent matches count more, and shrinkage toward a "promoted team" prior for sides with little Premier League data.
